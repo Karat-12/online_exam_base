@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Your Exam Results</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 20px auto;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h2 style="text-align: center;">Your Exam Results</h2>
+    
+    <!-- Error message display -->
+    <p th:if="${error}" style="color: red; text-align: center;" th:text="${error}"></p>
+    
+    <!-- Results table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Exam Name</th>
+                <th>Your Score</th>
+                <th>Username</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="result : ${results}">
+                <td th:text="${result.examName}"></td>
+                <td th:text="${result.score}"></td>
+                <td th:text="${result.username}"></td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="/">Return to Home</a>
+    </div>
+</body>
+</html>
+
+<footer style="background-color: #f2f2f2; padding: 10px; text-align: center; margin-top: 40px;">
+    <p>&copy; 2023 College Exam Portal. All rights reserved.</p>
+    <p>
+        <a href="/contact" style="margin-right: 15px;">Contact Us</a>
+        <a href="/about">About Us</a>
+    </p>
+</footer>
